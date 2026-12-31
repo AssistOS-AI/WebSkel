@@ -4,26 +4,26 @@ class k {
   }
   async loadStyleSheets(e, t) {
     const n = [];
-    return n.push(...e.map((s) => this.loadStyleSheet({
-      cssText: s,
+    return n.push(...e.map((a) => this.loadStyleSheet({
+      cssText: a,
       identifier: t
     }))), (await Promise.all(n)).join("");
   }
   async loadStyleSheet({ url: e = null, cssText: t = null, identifier: n = null }) {
     if (!e && !t)
       return;
-    const s = n || e;
-    let i = this.loadedStyleSheets.get(s) || 0;
+    const a = n || e;
+    let i = this.loadedStyleSheets.get(a) || 0;
     if (i === 0)
-      return new Promise((o, a) => {
+      return new Promise((s, o) => {
         try {
           const l = document.createElement("style");
-          l.textContent = t, n && (l.className = n), document.head.appendChild(l), this.loadedStyleSheets.set(s, i + 1), o(l.outerHTML);
+          l.textContent = t, n && (l.className = n), document.head.appendChild(l), this.loadedStyleSheets.set(a, i + 1), s(l.outerHTML);
         } catch (l) {
-          a(new Error(`Failed to inject the CSS text: ${l.message}`));
+          o(new Error(`Failed to inject the CSS text: ${l.message}`));
         }
       });
-    this.loadedStyleSheets.set(s, i + 1);
+    this.loadedStyleSheets.set(a, i + 1);
   }
   async unloadStyleSheets(e) {
     let t = this.loadedStyleSheets.get(e);
@@ -50,25 +50,25 @@ class k {
       loadingPromise: null,
       isPromiseFulfilled: !1
     }, this.components[e.name].loadingPromise = (async () => {
-      function t(n, s) {
-        const { rootDir: i, webComponentsRootDir: o } = h.instance.configs;
-        let a = i || o || "";
-        return n.directory && (a = `${a}/${n.directory}`), a || (a = o ? `./${o}${n.directory ? `/${n.directory}` : ""}` : `${n.directory ? `/${n.directory}` : ""}`), `${a}/${n.type}/${n.name}/${n.name}.${s}`;
+      function t(n, a) {
+        const { rootDir: i, webComponentsRootDir: s } = h.instance.configs;
+        let o = i || s || "";
+        return n.directory && (o = `${o}/${n.directory}`), o || (o = s ? `./${s}${n.directory ? `/${n.directory}` : ""}` : `${n.directory ? `/${n.directory}` : ""}`), `${o}/${n.type}/${n.name}/${n.name}.${a}`;
       }
       try {
-        let n, s;
-        n = t(e, "html"), s = t(e, "css");
+        let n, a;
+        n = t(e, "html"), a = t(e, "css");
         const i = e.loadedTemplate || await (await fetch(n)).text();
         this.components[e.name].html = i;
-        const o = e.loadedCSSs || [await (await fetch(s)).text()];
-        if (this.components[e.name].css = o, await this.loadStyleSheets(o, e.name), e.presenterClassName)
+        const s = e.loadedCSSs || [await (await fetch(a)).text()];
+        if (this.components[e.name].css = s, await this.loadStyleSheets(s, e.name), e.presenterClassName)
           if (e.presenterModule)
             this.registerPresenter(e.name, e.presenterModule[e.presenterClassName]);
           else {
             const l = await import(t(e, "js"));
             this.registerPresenter(e.name, l[e.presenterClassName]);
           }
-        return this.components[e.name].isPromiseFulfilled = !0, { html: i, css: o };
+        return this.components[e.name].isPromiseFulfilled = !0, { html: i, css: s };
       } catch (n) {
         throw n;
       }
@@ -77,19 +77,19 @@ class k {
   registerPresenter(e, t) {
     this.components[e].presenter = t;
   }
-  initialisePresenter(e, t, n, s = {}) {
+  initialisePresenter(e, t, n, a = {}) {
     let i;
     try {
-      i = new this.components[t.componentName].presenter(t, n, s), t.isPresenterReady = !0, t.onPresenterReady();
-    } catch (o) {
-      showApplicationError("Error creating a presenter instance", `Encountered an error during the initialization of ${e} for component: ${t.componentName}`, o + ":" + o.stack.split(`
+      i = new this.components[t.componentName].presenter(t, n, a), t.isPresenterReady = !0, t.onPresenterReady();
+    } catch (s) {
+      showApplicationError("Error creating a presenter instance", `Encountered an error during the initialization of ${e} for component: ${t.componentName}`, s + ":" + s.stack.split(`
 `)[1]);
     }
     return i;
   }
   async waitForDescendantRenders(e) {
     await Promise.resolve();
-    const n = [...e.querySelectorAll("[data-presenter]")].filter((s) => s !== e).map((s) => s.renderCompletePromise).filter((s) => s && typeof s.then == "function");
+    const n = [...e.querySelectorAll("[data-presenter]")].filter((a) => a !== e).map((a) => a.renderCompletePromise).filter((a) => a && typeof a.then == "function");
     n.length && await Promise.allSettled(n);
   }
 }
@@ -121,29 +121,29 @@ function g(r, e, t) {
   return n;
 }
 function w(r, e, t = "", n = !1) {
-  const s = /* @__PURE__ */ new Set();
+  const a = /* @__PURE__ */ new Set();
   if (!(r instanceof Element))
     throw new TypeError("The first argument must be a DOM Element.");
   if (typeof e != "string" || e.trim() === "")
     throw new TypeError("The second argument must be a non-empty string.");
   if (r.matches(e) && !n)
     return r;
-  s.add(r);
+  a.add(r);
   let i = r;
   for (; i; ) {
-    const o = i.parentElement;
-    if (o) {
-      let a = o.firstElementChild;
-      for (; a; ) {
-        if (!s.has(a)) {
-          if (s.add(a), a !== i && a.matches(e))
-            return a;
-          if (a.children.length > 0) {
-            const l = [a.firstElementChild];
+    const s = i.parentElement;
+    if (s) {
+      let o = s.firstElementChild;
+      for (; o; ) {
+        if (!a.has(o)) {
+          if (a.add(o), o !== i && o.matches(e))
+            return o;
+          if (o.children.length > 0) {
+            const l = [o.firstElementChild];
             for (; l.length > 0; ) {
               const c = l.shift();
-              if (!s.has(c)) {
-                if (s.add(c), c.matches(e))
+              if (!a.has(c)) {
+                if (a.add(c), c.matches(e))
                   return c;
                 let d = c.nextElementSibling;
                 for (; d; )
@@ -153,11 +153,11 @@ function w(r, e, t = "", n = !1) {
             }
           }
         }
-        a = a.nextElementSibling;
+        o = o.nextElementSibling;
       }
     }
-    if (i = o, i && !s.has(i)) {
-      if (s.add(i), i.matches(e))
+    if (i = s, i && !a.has(i)) {
+      if (a.add(i), i.matches(e))
         return i;
       if (t && i.matches(t))
         break;
@@ -229,8 +229,8 @@ async function U(r, e) {
     isValid: !1
   };
   typeof t.checkValidity == "function" && (n.isValid = t.checkValidity());
-  const s = [...t.querySelectorAll("[name]:not([type=hidden])")];
-  for (const i of s) {
+  const a = [...t.querySelectorAll("[name]:not([type=hidden])")];
+  for (const i of a) {
     if (i.disabled)
       continue;
     if (i.multiple && i.tagName === "SELECT" ? n.data[i.name] = Array.from(i.selectedOptions).map((l) => l.value) : n.data[i.name] = i.tagName === "CHECKBOX" || i.tagName === "INPUT" && i.type === "checkbox" ? i.checked : i.value, i.getAttribute("type") === "file")
@@ -242,17 +242,17 @@ async function U(r, e) {
         } catch (l) {
           console.log(l);
         }
-    let o = !0;
-    if (i.setCustomValidity(""), typeof i.checkValidity == "function" ? o = i.checkValidity() : typeof i.getInputElement == "function" && (o = (await i.getInputElement()).checkValidity()), o === !0 && e) {
+    let s = !0;
+    if (i.setCustomValidity(""), typeof i.checkValidity == "function" ? s = i.checkValidity() : typeof i.getInputElement == "function" && (s = (await i.getInputElement()).checkValidity()), s === !0 && e) {
       let l = i.getAttribute("data-condition");
-      l && (o = e[l].fn(i, n), o ? i.setCustomValidity("") : (i.setCustomValidity(e[l].errorMessage), n.isValid = !1));
+      l && (s = e[l].fn(i, n), s ? i.setCustomValidity("") : (i.setCustomValidity(e[l].errorMessage), n.isValid = !1));
     }
     n.elements[i.name] = {
-      isValid: o,
+      isValid: s,
       element: i
     };
-    let a = document.querySelector(`[data-id = '${i.getAttribute("id")}' ]`);
-    a && (o ? a.classList.remove("input-invalid") : a.classList.add("input-invalid"));
+    let o = document.querySelector(`[data-id = '${i.getAttribute("id")}' ]`);
+    o && (s ? o.classList.remove("input-invalid") : o.classList.add("input-invalid"));
   }
   t.checkValidity() || t.reportValidity();
   for (let i of Object.keys(n.data))
@@ -261,21 +261,21 @@ async function U(r, e) {
 }
 async function P(r) {
   let e = "", t = new FileReader();
-  return await new Promise((n, s) => {
+  return await new Promise((n, a) => {
     t.onload = function() {
       e = t.result, n(e);
-    }, r ? t.readAsDataURL(r) : s("No file given as input at imageUpload");
+    }, r ? t.readAsDataURL(r) : a("No file given as input at imageUpload");
   });
 }
 async function j(r) {
   let e = "", t = new FileReader();
-  return await new Promise((n, s) => {
+  return await new Promise((n, a) => {
     t.onload = function() {
       e = t.result, n(e);
-    }, r ? t.readAsText(r) : s("No file given as input");
+    }, r ? t.readAsText(r) : a("No file given as input");
   });
 }
-const F = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+const D = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   extractFormInformation: U,
   imageUpload: P,
@@ -283,16 +283,16 @@ const F = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
 }, Symbol.toStringTag, { value: "Module" }));
 async function C(r, e, t) {
   typeof e == "boolean" && (t = e, e = void 0);
-  const n = document.querySelector("body"), s = g(n, "dialog");
-  s && (s.close(), s.remove());
+  const n = document.querySelector("body"), a = g(n, "dialog");
+  a && (a.close(), a.remove());
   const i = Object.assign(N(r, e), {
     component: r,
     cssClass: r,
     componentProps: e
   });
-  return n.appendChild(i), await i.showModal(), i.addEventListener("keydown", S), t ? new Promise((o) => {
-    i.addEventListener("close", (a) => {
-      o(a.data);
+  return n.appendChild(i), await i.showModal(), i.addEventListener("keydown", S), t ? new Promise((s) => {
+    i.addEventListener("close", (o) => {
+      s(o.data);
     });
   }) : i;
 }
@@ -300,12 +300,13 @@ function S(r) {
   r.key === "Escape" && r.preventDefault();
 }
 function N(r, e) {
-  let t = document.createElement("dialog"), n = "";
-  return e !== void 0 && Object.keys(e).forEach((i) => {
-    n += ` data-${i}="${e[i]}"`;
-  }), h.instance.configs.components.find((i) => i.name === r).presenterClassName && (n += ` data-presenter="${r}"`), n === "" ? t.innerHTML = `<${r}/>` : t.innerHTML = `<${r}${n}/>`, t.classList.add("modal", `${r}-dialog`), t;
+  const t = document.createElement("dialog"), n = document.createElement(r);
+  h.instance.configs.components.find((i) => i.name === r).presenterClassName && n.setAttribute("data-presenter", r);
+  for (const [i, s] of Object.entries(e ?? {}))
+    n.setAttribute(`data-${i}`, s);
+  return t.appendChild(n), t.classList.add("modal", `${r}-dialog`), t;
 }
-function D(r, e) {
+function F(r, e) {
   const t = g(r, "dialog");
   if (e !== void 0) {
     let n = new Event("close", {
@@ -319,63 +320,63 @@ function D(r, e) {
 function v(r, e) {
   document.removeEventListener("click", r.clickHandler), r.remove(), e !== void 0 && delete e.actionBox;
 }
-async function V(r, e, t, n, s = {}) {
+async function V(r, e, t, n, a = {}) {
   if (r.parentNode.querySelector(t))
     return null;
-  const o = document.createElement(`${t}`);
-  for (const [c, d] of Object.entries(s))
-    o.setAttribute(`data-${c}`, d);
-  let a;
+  const s = document.createElement(`${t}`);
+  for (const [c, d] of Object.entries(a))
+    s.setAttribute(`data-${c}`, d);
+  let o;
   switch (n) {
     case "prepend":
-      r.parentNode.insertBefore(o, r);
+      r.parentNode.insertBefore(s, r);
       break;
     case "append":
-      r.parentNode.appendChild(o);
+      r.parentNode.appendChild(s);
       break;
     case "replace":
-      a = r;
-      const c = a.parentNode;
-      c.removeChild(a), c.appendChild(o);
+      o = r;
+      const c = o.parentNode;
+      c.removeChild(o), c.appendChild(s);
       break;
     case "replace-all":
-      a = r.parentNode;
-      const d = a;
-      a = d.innerHTML, d.innerHTML = "", d.appendChild(o);
+      o = r.parentNode;
+      const d = o;
+      o = d.innerHTML, d.innerHTML = "", d.appendChild(s);
       break;
     default:
       console.error(`Invalid Insertion Mode: ${n}. No changes to the DOM have been made`);
       return;
   }
   let l = (c) => {
-    if (o && !o.contains(c.target)) {
-      if (n === "replace" && a) {
-        const d = o.parentNode;
-        d.removeChild(o), d.appendChild(a);
-      } else if (n === "replace-all" && a) {
-        const d = o.parentNode;
-        d.innerHTML = a;
+    if (s && !s.contains(c.target)) {
+      if (n === "replace" && o) {
+        const d = s.parentNode;
+        d.removeChild(s), d.appendChild(o);
+      } else if (n === "replace-all" && o) {
+        const d = s.parentNode;
+        d.innerHTML = o;
       }
-      v(o);
+      v(s);
     }
   };
-  return o.clickHandler = l, document.addEventListener("click", l), o;
+  return s.clickHandler = l, document.addEventListener("click", l), s;
 }
 async function q(r, e, t = !1) {
   typeof e == "boolean" && (t = e, e = void 0);
-  const n = document.querySelector("body"), s = g(n, "dialog");
-  s && (s.close(), s.remove());
+  const n = document.querySelector("body"), a = g(n, "dialog");
+  a && (a.close(), a.remove());
   let i = document.createElement("dialog");
   i.classList.add("modal", `${r}-dialog`);
-  const o = window.WebSkel || assistOS.UI;
-  if (!o)
+  const s = window.WebSkel || assistOS.UI;
+  if (!s)
     throw new Error("WebSkel instance not found for reactive modal");
-  let a = o.configs.components.find((d) => d.name === r);
-  const l = o.createElement(
+  let o = s.configs.components.find((d) => d.name === r);
+  const l = s.createElement(
     r,
     i,
     e || {},
-    a?.presenterClassName ? { "data-presenter": r } : {},
+    o?.presenterClassName ? { "data-presenter": r } : {},
     !0
   );
   Object.assign(i, {
@@ -397,7 +398,7 @@ async function q(r, e, t = !1) {
 }
 const B = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  closeModal: D,
+  closeModal: F,
   createReactiveModal: q,
   removeActionBox: v,
   showActionBox: V,
@@ -410,21 +411,21 @@ function R(r) {
 function L(r) {
   let e = 0;
   const t = 0, n = 1;
-  function s(l) {
+  function a(l) {
     return !/^[a-zA-Z0-9_\-$]$/.test(l);
   }
   function i(l) {
     return r[l] !== "$" || r[l + 1] !== "$" ? t : n;
   }
-  let o = [], a = 0;
-  for (; a < r.length; ) {
-    for (; !i(a) && a < r.length; )
-      a++;
-    for (o.push(r.slice(e, a)), e = a; !s(r[a]) && a < r.length; )
-      a++;
-    o.push(r.slice(e, a)), e = a;
+  let s = [], o = 0;
+  for (; o < r.length; ) {
+    for (; !i(o) && o < r.length; )
+      o++;
+    for (s.push(r.slice(e, o)), e = o; !a(r[o]) && o < r.length; )
+      o++;
+    s.push(r.slice(e, o)), e = o;
   }
-  return o;
+  return s;
 }
 function H(r, e) {
   if (typeof r != "string" || r.trim() === "")
@@ -475,8 +476,8 @@ function Y() {
   let e = {};
   if (r[1]) {
     const t = new URLSearchParams(r[1]);
-    for (const [n, s] of t)
-      e[n] = s;
+    for (const [n, a] of t)
+      e[n] = a;
     return e;
   }
   return e;
@@ -501,11 +502,10 @@ function G(r = globalThis.crypto) {
 }
 class h {
   constructor() {
-    this._appContent = {}, this.appServices = {}, this._documentElement = document, this.actionRegistry = {}, this.registerListeners(), this.ResourceManager = new k(), this.defaultLoader = document.createElement("dialog"), this.loaderCount = 0, this.activeLoaderId = null, this.defaultLoader.classList.add("spinner"), this.defaultLoader.classList.add("spinner-default-style"), window.showApplicationError = async (e, t, n) => await C("show-error-modal", {
-      title: e,
-      message: t,
-      technical: n
-    }), console.log("creating new app manager instance");
+    this._appContent = {}, this.appServices = {}, this._documentElement = document, this.actionRegistry = {}, this.registerListeners(), this.ResourceManager = new k(), this.defaultLoader = document.createElement("dialog"), this.loaderCount = 0, this.activeLoaderId = null, this.defaultLoader.classList.add("spinner"), this.defaultLoader.classList.add("spinner-default-style"), window.showApplicationError = (e, t, n, a = "") => {
+      const i = { title: e, message: t, technical: n };
+      return a && (i.solutions = a), C("show-error-modal", i);
+    }, console.log("creating new app manager instance");
   }
   async reinit(e) {
     await h.instance.loadConfigs(e);
@@ -517,22 +517,22 @@ class h {
     window.webSkel = t;
     const n = [
       _,
-      F,
+      D,
       B,
       K,
       Z
     ];
-    for (const s of n)
-      for (const [i, o] of Object.entries(s))
-        t[i] = o;
+    for (const a of n)
+      for (const [i, s] of Object.entries(a))
+        t[i] = s;
     return await t.loadConfigs(e), h.instance = t, h.instance;
   }
   async loadConfigs(e) {
     try {
       const n = await (await fetch(e)).json();
       this.configs = n;
-      for (const s of n.components)
-        await this.defineComponent(s);
+      for (const a of n.components)
+        await this.defineComponent(a);
     } catch (t) {
       console.error(t), await window.showApplicationError("Error loading configs", "Error loading configs", `Encountered ${t} while trying loading webSkel configs`);
     }
@@ -578,27 +578,27 @@ class h {
   resetLoading() {
     this.defaultLoader = document.createElement("dialog"), this.defaultLoader.classList.add("spinner"), this.defaultLoader.classList.add("spinner-default-style");
   }
-  async changeToDynamicPage(e, t, n, s) {
+  async changeToDynamicPage(e, t, n, a) {
     try {
       this.validateTagName(e);
-    } catch (a) {
-      await window.showApplicationError(`Failed to navigate to ${e} with Url ${t}`, a.message, a.stack.toString()), console.error(a);
+    } catch (o) {
+      await window.showApplicationError(`Failed to navigate to ${e} with Url ${t}`, o.message, o.stack.toString()), console.error(o);
       return;
     }
     const i = this.showLoading();
-    let o = "";
-    n && (o = Object.entries(n).map(([a, l]) => `data-${a}="${l}"`).join(" "));
+    let s = "";
+    n && (s = Object.entries(n).map(([o, l]) => `data-${o}="${l}"`).join(" "));
     try {
-      const a = `<${e} data-presenter="${e}" ${o}></${e}>`;
-      if (!s) {
+      const o = `<${e} data-presenter="${e}" ${s}></${e}>`;
+      if (!a) {
         const c = ["#", t].join("");
-        window.history.pushState({ pageHtmlTagName: e, relativeUrlContent: a }, c.toString(), c);
+        window.history.pushState({ pageHtmlTagName: e, relativeUrlContent: o }, c.toString(), c);
       }
-      await this.updateAppContent(a);
+      await this.updateAppContent(o);
       const l = this._appContent.querySelector(e);
       l && l.renderCompletePromise && await l.renderCompletePromise;
-    } catch (a) {
-      console.error("Failed to change page", a), await window.showApplicationError("Failed to change page", a.message || "Failed to change page.", a.stack || String(a));
+    } catch (o) {
+      console.error("Failed to change page", o), await window.showApplicationError("Failed to change page", o.message || "Failed to change page.", o.stack || String(o));
     } finally {
       this.hideLoading(i);
     }
@@ -606,18 +606,18 @@ class h {
   validateTagName(e) {
     if (!/^(?![0-9])[a-z0-9]+(?:-*[a-z0-9]+)*-*?$/.test(e))
       throw new Error(`Invalid tag name: ${e}`);
-    if (!this.configs.components.find((s) => s.name === e))
+    if (!this.configs.components.find((a) => a.name === e))
       throw new Error(`Element not found in configs: ${e}`);
   }
   async changeToStaticPage(e, t) {
     const n = this.showLoading();
     try {
-      const s = await this.fetchTextResult(e, t);
-      await this.updateAppContent(s);
-      const i = this._appContent.querySelectorAll("[data-presenter]"), o = Array.from(i).map((a) => a.renderCompletePromise).filter(Boolean);
-      o.length && await Promise.all(o);
-    } catch (s) {
-      console.error("Failed to change page", s), await window.showApplicationError("Failed to change page", s.message || "Failed to change page.", s.stack || String(s));
+      const a = await this.fetchTextResult(e, t);
+      await this.updateAppContent(a);
+      const i = this._appContent.querySelectorAll("[data-presenter]"), s = Array.from(i).map((o) => o.renderCompletePromise).filter(Boolean);
+      s.length && await Promise.all(s);
+    } catch (a) {
+      console.error("Failed to change page", a), await window.showApplicationError("Failed to change page", a.message || "Failed to change page.", a.stack || String(a));
     } finally {
       this.hideLoading(n);
     }
@@ -648,9 +648,9 @@ class h {
   preventExternalResources(e) {
     let t = /(src|href|action|onclick)\s*=\s*"[^"]*"/g, n = e.match(t);
     if (n)
-      for (let s of n) {
-        let i = s.split('"')[1], o = new URL(i).host;
-        if (window.location.host !== o)
+      for (let a of n) {
+        let i = a.split('"')[1], s = new URL(i).host;
+        if (window.location.host !== s)
           throw new Error(`External resource detected: ${i}`);
       }
   }
@@ -660,53 +660,53 @@ class h {
         return;
       const t = window.location.hash;
       if (t) {
-        const n = t.substring(1), s = n.split("/")[0].split("?")[0];
-        if (this.configs.components.find((o) => o.name === s)) {
-          const o = this._appContent.querySelector(s);
-          if (o && o.webSkelPresenter)
+        const n = t.substring(1), a = n.split("/")[0].split("?")[0];
+        if (this.configs.components.find((s) => s.name === a)) {
+          const s = this._appContent.querySelector(a);
+          if (s && s.webSkelPresenter)
             return;
-          await this.changeToDynamicPage(s, n, null, !0);
+          await this.changeToDynamicPage(a, n, null, !0);
           return;
         }
       }
       if (e.state && e.state.relativeUrlContent) {
         await this.updateAppContent(e.state.relativeUrlContent);
-        const n = this._appContent.querySelectorAll("[data-presenter]"), s = Array.from(n).map((i) => i.renderCompletePromise).filter(Boolean);
-        s.length && await Promise.all(s);
+        const n = this._appContent.querySelectorAll("[data-presenter]"), a = Array.from(n).map((i) => i.renderCompletePromise).filter(Boolean);
+        a.length && await Promise.all(a);
       }
     }, this._documentElement.addEventListener("click", async (e) => {
       let t = e.target, n = !1;
       for (; t && t !== this._documentElement && !n; ) {
         if (t.hasAttribute("data-local-action")) {
           e.preventDefault(), e.stopPropagation(), n = !0;
-          let s = t, i = !1;
-          const o = t.getAttribute("data-local-action"), [a, ...l] = o.split(" ");
+          let a = t, i = !1;
+          const s = t.getAttribute("data-local-action"), [o, ...l] = s.split(" ");
           for (; i === !1; ) {
             let c = !1, d;
             for (; c === !1; ) {
-              if (s.webSkelPresenter) {
-                c = !0, d = s.webSkelPresenter;
+              if (a.webSkelPresenter) {
+                c = !0, d = a.webSkelPresenter;
                 break;
               }
-              if (s = s.parentElement, s === document) {
+              if (a = a.parentElement, a === document) {
                 await window.showApplicationError("Error executing action", "Action not found in any Presenter", "Action not found in any Presenter");
                 return;
               }
             }
-            if (d[a] !== void 0)
+            if (d[o] !== void 0)
               try {
-                s.webSkelPresenter[a](t, ...l), i = !0;
+                a.webSkelPresenter[o](t, ...l), i = !0;
               } catch (f) {
                 console.error(f), await window.showApplicationError("Error executing action", "There is no action for the button to execute", `Encountered ${f}`);
                 return;
               }
             else
-              c = !1, s = s.parentElement;
+              c = !1, a = a.parentElement;
           }
         } else if (t.hasAttribute("data-action")) {
           e.preventDefault(), e.stopPropagation(), n = !0;
-          const s = t.getAttribute("data-action"), [i, ...o] = s.split(" ");
-          i ? this.callAction(i, t, ...o) : console.error(`${t} : data action attribute value should not be empty!`);
+          const a = t.getAttribute("data-action"), [i, ...s] = a.split(" ");
+          i ? this.callAction(i, t, ...s) : console.error(`${t} : data action attribute value should not be empty!`);
           break;
         }
         t = t.parentElement;
@@ -720,19 +720,19 @@ class h {
     const n = this.actionRegistry[e];
     if (!n)
       throw new Error(`No action handler registered for "${e}"`);
-    let s = t && t[0] instanceof HTMLElement ? t[0] : null;
-    n.call(s, ...t);
+    let a = t && t[0] instanceof HTMLElement ? t[0] : null;
+    n.call(a, ...t);
   }
   async fetchTextResult(e, t) {
     const n = new URL(`${window.location.protocol}//${window.location.host}`);
     e.startsWith("#") && (e = e.slice(1)), console.log("Fetching Data from URL: ", n + e);
-    const s = await fetch(n + e);
-    if (!s.ok)
+    const a = await fetch(n + e);
+    if (!a.ok)
       throw new Error("Failed to execute request");
-    const i = await s.text();
+    const i = await a.text();
     if (!t) {
-      const o = n + "#" + e;
-      window.history.pushState({ relativeUrlPath: e, relativeUrlContent: i }, o.toString(), o);
+      const s = n + "#" + e;
+      window.history.pushState({ relativeUrlPath: e, relativeUrlContent: i }, s.toString(), s);
     }
     return i;
   }
@@ -745,48 +745,48 @@ class h {
    * @param {boolean} [observeProps=false] - If true, nested objects in props will be observed.
    * @returns {Proxy} A reactive proxy for the element's properties.
    */
-  createElement(e, t = null, n = {}, s = {}, i = !1) {
-    const o = document.createElement(e), { proxy: a, revoke: l } = this.createReactiveProxy(n, i, o);
-    o.setAttribute("data-presenter", e);
+  createElement(e, t = null, n = {}, a = {}, i = !1) {
+    const s = document.createElement(e), { proxy: o, revoke: l } = this.createReactiveProxy(n, i, s);
+    s.setAttribute("data-presenter", e);
     const c = {
       get(f, u, p) {
         if (u === "element")
-          return new WeakRef(o);
-        if (u in a)
-          return Reflect.get(a, u, p);
-        if (u in o) {
-          const m = o[u];
-          return typeof m == "function" ? m.bind(o) : m;
+          return new WeakRef(s);
+        if (u in o)
+          return Reflect.get(o, u, p);
+        if (u in s) {
+          const m = s[u];
+          return typeof m == "function" ? m.bind(s) : m;
         }
         return Reflect.get(f, u, p);
       },
       set(f, u, p, m) {
-        return u === "element" ? !1 : u in a ? Reflect.set(a, u, p, m) : u in o ? (o[u] = p, !0) : Reflect.set(a, u, p, m);
+        return u === "element" ? !1 : u in o ? Reflect.set(o, u, p, m) : u in s ? (s[u] = p, !0) : Reflect.set(o, u, p, m);
       },
       has(f, u) {
-        return u === "element" || u in a || u in o;
+        return u === "element" || u in o || u in s;
       },
       ownKeys(f) {
-        const u = Reflect.ownKeys(a), p = Reflect.ownKeys(o);
+        const u = Reflect.ownKeys(o), p = Reflect.ownKeys(s);
         return [.../* @__PURE__ */ new Set([...u, ...p, "element"])];
       },
       getOwnPropertyDescriptor(f, u) {
         return u === "element" ? {
-          value: new WeakRef(o),
+          value: new WeakRef(s),
           writable: !1,
           enumerable: !0,
           configurable: !1
-        } : u in a ? Reflect.getOwnPropertyDescriptor(a, u) : u in o ? Reflect.getOwnPropertyDescriptor(o, u) : Reflect.getOwnPropertyDescriptor(f, u);
+        } : u in o ? Reflect.getOwnPropertyDescriptor(o, u) : u in s ? Reflect.getOwnPropertyDescriptor(s, u) : Reflect.getOwnPropertyDescriptor(f, u);
       }
     }, d = new Proxy({}, c);
-    return o._webSkelProps = {
+    return s._webSkelProps = {
       raw: n,
-      proxy: a,
+      proxy: o,
       revoke: l,
       observeProps: i
-    }, Object.entries(s).forEach(([f, u]) => {
-      o.setAttribute(f, u);
-    }), t instanceof HTMLElement ? t?.appendChild(o) : typeof t == "string" && document.querySelector(t)?.appendChild(o), d;
+    }, Object.entries(a).forEach(([f, u]) => {
+      s.setAttribute(f, u);
+    }), t instanceof HTMLElement ? t?.appendChild(s) : typeof t == "string" && document.querySelector(t)?.appendChild(s), d;
   }
   /**
    * Creates a reactive proxy for an object that triggers an element invalidation on property changes.
@@ -796,20 +796,20 @@ class h {
    * @returns {{proxy: Proxy, revoke: Function}} An object containing the reactive proxy and a revoke function.
    */
   createReactiveProxy(e, t, n) {
-    const s = {
-      set(a, l, c) {
+    const a = {
+      set(o, l, c) {
         t && typeof c == "object" && c !== null && (c = this.createReactiveProxy(c, t, n).proxy);
-        const d = a[l];
-        return a[l] = c, Object.is(d, c) || n.invalidateProxy?.(), !0;
+        const d = o[l];
+        return o[l] = c, Object.is(d, c) || n.invalidateProxy?.(), !0;
       },
-      deleteProperty(a, l) {
-        return delete a[l], n.invalidateProxy?.(), !0;
+      deleteProperty(o, l) {
+        return delete o[l], n.invalidateProxy?.(), !0;
       }
-    }, { proxy: i, revoke: o } = Proxy.revocable(e, s);
+    }, { proxy: i, revoke: s } = Proxy.revocable(e, a);
     if (t)
-      for (const a in e)
-        typeof e[a] == "object" && e[a] !== null && (e[a] = this.createReactiveProxy(e[a], t, n).proxy);
-    return { proxy: i, revoke: o };
+      for (const o in e)
+        typeof e[o] == "object" && e[o] !== null && (e[o] = this.createReactiveProxy(e[o], t, n).proxy);
+    return { proxy: i, revoke: s };
   }
   defineComponent = async (e) => {
     customElements.get(e.name) || customElements.define(
@@ -835,11 +835,11 @@ class h {
           this._webSkelProps && (this.props = this._webSkelProps.proxy), this.resources = await h.instance.ResourceManager.loadComponent(e), R(this.resources.html).forEach((i) => {
             i = i.slice(2), this.variables[i] = "";
           }), this.templateArray = L(this.resources.html);
-          let n = this, s = null;
+          let n = this, a = null;
           for (const i of n.attributes)
-            n.variables[i.nodeName] = y(i.nodeValue), i.name === "data-presenter" && (s = i.nodeValue);
-          if (s) {
-            const i = async (a) => {
+            n.variables[i.nodeName] = y(i.nodeValue), i.name === "data-presenter" && (a = i.nodeValue);
+          if (a) {
+            const i = async (o) => {
               const l = (f) => {
                 const u = f?.stack && f.stack.split(`
 `)[1] || "";
@@ -856,18 +856,18 @@ class h {
                 }
               }, d = h.instance.showLoading();
               try {
-                a && await a(), await c();
+                o && await o(), await c();
               } catch (f) {
                 l(f);
               } finally {
                 h.instance.hideLoading(d);
               }
-            }, o = new Proxy(i, {
-              apply: async function(a, l, c) {
-                return n.isPresenterReady || await n.presenterReadyPromise, Reflect.apply(a, l, c);
+            }, s = new Proxy(i, {
+              apply: async function(o, l, c) {
+                return n.isPresenterReady || await n.presenterReadyPromise, Reflect.apply(o, l, c);
               }
             });
-            n.invalidateFn = o, n.webSkelPresenter = h.instance.ResourceManager.initialisePresenter(s, n, o, this.props);
+            n.invalidateFn = s, n.webSkelPresenter = h.instance.ResourceManager.initialisePresenter(a, n, s, this.props);
           } else
             n.refresh(), n.resolveRenderComplete();
         }
@@ -887,7 +887,7 @@ class h {
 export {
   k as ResourceManager,
   h as WebSkel,
-  D as closeModal,
+  F as closeModal,
   G as createSecureUuid,
   L as createTemplateArray,
   T as customTrim,

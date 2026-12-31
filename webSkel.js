@@ -20,12 +20,12 @@ class WebSkel {
         this.activeLoaderId = null;
         this.defaultLoader.classList.add("spinner");
         this.defaultLoader.classList.add("spinner-default-style");
-        window.showApplicationError = async (title, message, technical) => {
-            return await modalUtils.showModal("show-error-modal", {
-                title: title,
-                message: message,
-                technical: technical
-            });
+        window.showApplicationError = (title, message, technical, solutions = "") => {
+            const details = { title, message, technical };
+            if (solutions) {
+                details.solutions = solutions;
+            }
+            return modalUtils.showModal("show-error-modal", details);
         }
         console.log("creating new app manager instance");
     }

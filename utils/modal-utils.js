@@ -37,18 +37,16 @@ function preventCloseOnEsc(event){
     }
 }
 function createModal(childTagName, modalData) {
-    let modal = document.createElement("dialog");
-    let componentString= "";
-    if(modalData !== undefined) {
-        Object.keys(modalData).forEach((componentKey) => {
-            componentString +=` data-${componentKey}="${modalData[componentKey]}"`;
-        });
+    const modal = document.createElement("dialog");
+    const content = document.createElement(childTagName);
+    const component = WebSkel.instance.configs.components.find(component => component.name === childTagName);
+    if (component.presenterClassName) {
+        content.setAttribute("data-presenter", childTagName);
     }
-    let component = WebSkel.instance.configs.components.find(component => component.name === childTagName);
-    if(component.presenterClassName){
-        componentString += ` data-presenter="${childTagName}"`;
+    for (const [key, value] of Object.entries(modalData ?? {})) {
+        content.setAttribute(`data-${key}`, value);
     }
-    componentString === "" ? modal.innerHTML = `<${childTagName}/>`:modal.innerHTML = `<${childTagName}${componentString}/>`;
+    modal.appendChild(content);
     modal.classList.add("modal", `${childTagName}-dialog`);
 
     return modal;

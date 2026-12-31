@@ -66,12 +66,17 @@ class ElementStub {
         return this.querySelectorAll(selector)[0] || null;
     }
 
+    matches(selector) {
+        return selector === this.componentName;
+    }
+
     addEventListener() {}
 }
 
 let app;
 let errors;
 let history;
+let showApplicationError;
 
 beforeEach(context => {
     const body = new ElementStub();
@@ -81,7 +86,7 @@ beforeEach(context => {
             body,
             createElement: () => new ElementStub(),
             addEventListener() {},
-            querySelector: selector => body.querySelector(selector),
+            querySelector: selector => selector === "body" ? body : body.querySelector(selector),
             querySelectorAll: selector => body.querySelectorAll(selector)
         },
         window: {
@@ -111,7 +116,31 @@ beforeEach(context => {
     app.setDomElementForPages(new ElementStub());
     errors = [];
     history = [];
+    showApplicationError = window.showApplicationError;
     window.showApplicationError = async (...args) => { errors.push(args); };
+});
+
+test("application errors pass recovery steps to the modal as plain text", async () => {
+    app.configs.components.push({ name: "show-error-modal", presenterClassName: "ErrorPresenter" });
+    const steps = 'Select "Save & retry" or reopen the document.';
+    const modal = await showApplicationError("Save failed", "Offline", "Timeout", steps);
+
+    assert.equal(modal.open, true);
+    assert.equal(modal.componentProps.solutions, steps);
+    const content = modal.children[0];
+    assert.equal(content.getAttribute("data-solutions"), steps);
+    assert.equal(content.getAttribute("data-presenter"), "show-error-modal");
+});
+
+test("three-argument application errors keep their original fields", async () => {
+    app.configs.components.push({ name: "show-error-modal" });
+    const modal = await showApplicationError("Save failed", "Offline", "Timeout");
+
+    assert.deepEqual(modal.componentProps, {
+        title: "Save failed",
+        message: "Offline",
+        technical: "Timeout"
+    });
 });
 
 function deferred() {
