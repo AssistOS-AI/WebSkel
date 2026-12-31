@@ -81,6 +81,24 @@ await loadConfigs("./path/to/configs.json");
 - [AI Agent Development Prompt](webskel-guide.md#6-ai-agent-development-prompt)
 - [Troubleshooting](webskel-guide.md#7-troubleshooting)
 
+## Suggesting how to recover from an error
+
+Pass an optional fourth argument to `window.showApplicationError` when the
+application knows what the user can do next.
+
+```javascript
+await window.showApplicationError(
+    "Save failed",
+    "The connection was interrupted.",
+    error.message,
+    'Reconnect and select "Save" again.'
+);
+```
+
+In your `show-error-modal` component, read `element.dataset.solutions` and
+display it as text. Omit the recovery section when this value is absent.
+Existing three-argument calls still pass only `title`, `message` and `technical`.
+
 ## Browser UUID compatibility
 
 WebSkel's loader and the exported `createSecureUuid()` helper generate UUIDv4
